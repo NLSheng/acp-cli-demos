@@ -41,6 +41,10 @@ Codex and Claude Code need different local routing surfaces when using Virtuals-
 
 Keep shared utilities in `utilities/` so setup docs, skills, and examples evolve together.
 
+For Codex, prefer a catalog-backed config that points `model_catalog_json` at the checked-in `codex-model-catalog.json` and uses a slug present in that catalog, such as `openai-gpt-55-pro`. When builders have multiple local copies of this repo, make sure the running proxy process and the configured `model_catalog_json` both come from the same checkout.
+
+On macOS, prefer managing the Codex proxy with a user `launchd` service so builders can run `codex` directly without manually keeping `npm start` open.
+
 ## Desktop Support Matrix
 
 | Surface | Skills from this repo | Virtuals routing utility | Status |

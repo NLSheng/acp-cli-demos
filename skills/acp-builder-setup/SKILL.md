@@ -41,9 +41,13 @@ In Claude Desktop, the combined checkout skill must use handoff or evidence-revi
 
 Codex and Claude Code need different local routing utilities:
 
-- Codex: run `utilities/model-routing/codex-virtuals-proxy`, then point `~/.codex/config.toml` at `http://127.0.0.1:8787/v1`.
+- Codex: run `utilities/model-routing/codex-virtuals-proxy`, then point `~/.codex/config.toml` at `http://127.0.0.1:8787/v1`. Use the exact checkout the builder intends to keep using, because multiple local copies of `acp-cli-demos` can leave a stale proxy process running with a different `.env`.
 - Claude Code: use `utilities/model-routing/claude-virtuals-router/config.example.json` with `claude-code-router`.
 - Claude Desktop: do not claim the local router works. Desktop does not inherit `ccr code` or Codex proxy settings.
+
+For Codex, prefer the checked-in `codex-model-catalog.json` and a catalog-backed model slug such as `openai-gpt-55-pro`. If Codex warns that model metadata was not found, or if Codex reaches the local proxy but receives upstream `403 Forbidden`, verify that the running proxy process came from the same checkout and `.env` file as the config the builder just edited.
+
+On macOS, prefer a user `launchd` service for the Codex proxy instead of asking builders to keep `npm start` running in a terminal.
 
 ## Environment Checks
 
